@@ -20,7 +20,7 @@ Run on 2026-12-01 on Modal (NVIDIA A100-SXM4-40GB, torch 2.14.1+cu130). Recorded
 | 3.0 s | 0.763 [0.759, 0.767] | 0.012 [0.010, 0.013] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.000 | 0.000 |
 | full (≥ 3 s) | 0.774 [0.771, 0.778] | — | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.000 | 0.000 |
 
-**Decisions (`PROTOCOL.md` §4; paired drop upper bounds in `run1/secs_duration.json` → `durations.<subset>.<d>.auc_drop_vs_full_ci`):**
+**Decisions (`PROTOCOL.md` §4; `run1/secs_duration.json` → `durations.<subset>.<d>.secs_drop_vs_full_ci` for similarity level, `durations.<subset>.<d>.auc_drop_vs_full_ci` for discrimination):**
 - **Similarity level:** shortest length within 0.02 of full = **3.0 s** (all and same-gender; 3.0 s drop upper bound `0.013`). At 2.0 s the drop is 0.050, 2.5 times the gate margin; at 1.0 s it is 0.157.
 - **Discrimination:** shortest length with AUC drop upper bound within 0.01 of full = **0.5 s** (all impostors: upper bound `0.005473`) and **0.75 s** (same-gender: 0.5 s upper bound is `0.010197 > 0.01`; 0.75 s upper bound is `0.002110`).
 
@@ -46,7 +46,7 @@ Run on 2026-12-01 on Modal (NVIDIA A100-SXM4-40GB, torch 2.14.1+cu130). Recorded
 | 3.0 s | 0.582 [0.575, 0.587] | 0.040 [0.034, 0.045] | 0.012 | 0.998 [0.997, 0.999] | 0.995 [0.992, 0.998] | 0.027 | 0.052 |
 | full take | 0.621 [0.617, 0.625] | — | — | 1.000 [1.000, 1.000] | 1.000 [0.999, 1.000] | 0.007 | 0.007 |
 
-**Decisions (`PROTOCOL_synthetic.md` §3; paired drop upper bounds in `synthetic_run1/secs_duration_tts.json` → `durations.<subset>.<d>.auc_drop_vs_full_ci`):**
+**Decisions (`PROTOCOL_synthetic.md` §3; `synthetic_run1/secs_duration_tts.json` → `durations.<subset>.<d>.secs_drop_vs_full_ci` for similarity level, `durations.<subset>.<d>.auc_drop_vs_full_ci` for discrimination):**
 - **Similarity level:** no tested length is within 0.02 of the full take: the answer is **longer than 3.0 s**. At 2 s the drop is 0.066 (3.3 times the margin), at 3 s 0.040.
 - **Discrimination:** AUC drop upper bound within 0.01 of the full take from **1.5 s** (all impostors: 1.0 s upper bound `0.010189 > 0.01`; 1.5 s `0.006611`) and **2.0 s** (same-gender: 1.5 s upper bound `0.016528 > 0.01`; 2.0 s `0.009278`).
 
