@@ -49,30 +49,3 @@ caffeinate -i uvx modal run --detach scripts/modal_run_eval.py --gpu A100-40GB -
 ## 6. Deviations
 
 None yet.
-
-## 7. Results (added after the run; sections 1–6 are unchanged)
-
-Run on 2026-12-01 on Modal (NVIDIA A100-SXM4-40GB). The output records protocol SHA-256 `5245241c…` and script
-SHA-256 `60c21221…`, noted before launch; the shared analysis code (`scripts/secs_duration.py`, `67902dd7…`) is the
-same as in the real-speech run. All 150 takes were used (none under 3.0 s; trimmed length 6.8–14.2 s, median 9.2 s).
-Full output: `synthetic_run1/secs_duration_tts.json`.
-
-| Clip length | Mean target SECS | Drop vs full take [95% CI] | Real-speech drop (PROTOCOL.md §8) | AUC | EER | EER, same-gender |
-|---|---|---|---|---|---|---|
-| 0.5 s | 0.374 | 0.247 [0.234, 0.259] | 0.297 | 0.977 | 0.067 | 0.113 |
-| 0.75 s | 0.436 | 0.185 [0.174, 0.196] | 0.210 | 0.987 | 0.061 | 0.092 |
-| 1.0 s | 0.477 | 0.145 [0.135, 0.154] | 0.157 | 0.993 | 0.053 | 0.074 |
-| 1.5 s | 0.528 | 0.093 [0.085, 0.101] | 0.089 | 0.996 | 0.033 | 0.054 |
-| 2.0 s | 0.555 | 0.066 [0.059, 0.073] | 0.050 | 0.998 | 0.026 | 0.041 |
-| 3.0 s | 0.582 | 0.040 [0.034, 0.045] | 0.012 | 0.998 | 0.027 | 0.052 |
-| full take | 0.621 | — | — | 1.000 | 0.007 | 0.007 |
-
-**Decisions (section 3):**
-- **Similarity level:** no tested length is within 0.02 of the full take: the answer is **longer than 3.0 s**. At 2 s
-  the drop is 0.066 (3.3 times the margin), at 3 s 0.040.
-- **Discrimination:** AUC within 0.01 of the full take from **1.5 s** (all impostors) and **2.0 s** (same-gender).
-
-**Reading:** synthesised speech shows the same steep fall in SECS with clip length as real speech, at about the
-same size up to 1.5 s. The drop at 2–3 s is larger here, but "full" means a 7–14 s take here and a 3–5 s utterance in
-the real-speech study, so the two columns are not on the same scale beyond that. Discrimination is weaker on
-synthesised speech than on real speech at every short length.

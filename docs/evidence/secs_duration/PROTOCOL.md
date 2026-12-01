@@ -69,31 +69,3 @@ The script refuses to overwrite an existing result. No audio leaves the containe
 ## 7. Deviations
 
 None yet.
-
-## 8. Results (added after the run; sections 1–7 are unchanged)
-
-Run on 2026-12-01 on Modal (NVIDIA A100-SXM4-40GB, torch 2.14.1+cu130). The output records protocol SHA-256
-`57f62b97…` and script SHA-256 `67902dd7…`, the hashes noted before launch; this protocol was not committed before
-the run, so its timing rests on those recorded hashes, not on a public timestamp. Full output: `run1/secs_duration.json`
-(every trial score, enrolment and test utterance lists, archive hashes).
-
-| Clip length | Mean target SECS [95% CI] | Drop vs full [95% CI] | AUC, all impostors | EER, all | EER, same-gender |
-|---|---|---|---|---|---|
-| 0.5 s | 0.477 [0.468, 0.486] | 0.297 [0.289, 0.306] | 0.996 | 0.029 | 0.041 |
-| 0.75 s | 0.564 [0.557, 0.572] | 0.210 [0.203, 0.217] | 0.999 | 0.014 | 0.019 |
-| 1.0 s | 0.617 [0.610, 0.624] | 0.157 [0.151, 0.163] | 1.000 | 0.005 | 0.007 |
-| 1.5 s | 0.686 [0.680, 0.692] | 0.089 [0.084, 0.093] | 1.000 | 0.001 | 0.002 |
-| 2.0 s | 0.724 [0.720, 0.729] | 0.050 [0.047, 0.053] | 1.000 | 0.000 | 0.000 |
-| 3.0 s | 0.763 [0.759, 0.767] | 0.011 [0.010, 0.013] | 1.000 | 0.000 | 0.000 |
-| full (≥ 3 s) | 0.774 [0.771, 0.778] | — | 1.000 | 0.000 | 0.000 |
-
-**Decisions (section 4):**
-- **Similarity level:** shortest length within 0.02 of full = **3.0 s** (all and same-gender). At 2.0 s the drop is
-  0.050, 2.5 times the gate margin; at 1.0 s it is 0.157.
-- **Discrimination:** shortest length with AUC within 0.01 of full = **0.5 s** (all impostors) and **0.75 s**
-  (same-gender).
-
-**Reading:** ECAPA2 still tells these speakers apart on half-second clips, but the similarity value itself falls
-steeply as clips get shorter. A SECS difference between two systems is therefore confounded by any difference in
-the length of their outputs, and the project's 2 s headline cutoff still allows a length effect larger than its
-0.02 gate margin. The task is easy (7 studio speakers), so the discrimination result is an upper bound.
